@@ -15,21 +15,21 @@ import org.springframework.web.bind.annotation.RestController;
 //@RestController
 public class PaymentService {
 
-    public PaymentService(){
-        System.out.println("Object Created");
-    }
-
-    public void pay(){
-        System.out.println("Paying...");
-    }
-
-    @PostConstruct
-    public void init(){
-        System.out.println("Bean created");
-    }
-
-    @PreDestroy
-    public void destro(){
-        System.out.println("Resourse cleaning before bean destoryed");
-    }
+//    public PaymentService(){
+//        System.out.println("Object Created");
+//    }
+//
+//    public void pay(){
+//        System.out.println("Paying...");
+//    }
+//
+//    @PostConstruct
+//    public void init(){
+//        System.out.println("Bean created");
+//    }
+//
+//    @PreDestroy
+//    public void destro(){
+//        System.out.println("Resourse cleaning before bean destoryed");
+//    }
 }

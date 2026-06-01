@@ -1,40 +1,42 @@
 package com.codingshuttle.raj.module1Introduction;
 
+import com.codingshuttle.raj.module1Introduction.imple.EmailNotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @SpringBootApplication
 public class Module1IntroductionApplication implements CommandLineRunner {
 
-	@Autowired
-	PaymentService paymentServiceObj;
-
-	@Autowired
-	PaymentService paymentServiceObj2;
-	public static void main(String[] args) {
-		SpringApplication.run(Module1IntroductionApplication.class, args); //class literal---> gives metadata of main
-		//class to Spring
-
-//		PaymentService paymentServiceObj= new PaymentService();
-//		paymentServiceObj.pay();
+//	@Autowired
+//	final NotificationService notificationServiceObj;
 //
-//		System.out.println(paymentServiceObj.hashCode());
-//		PaymentService paymentServiceObj2= new PaymentService();
-//		System.out.println(paymentServiceObj2.hashCode());
+//	public Module1IntroductionApplication(NotificationService notificationServiceObj){
+//		this.notificationServiceObj= notificationServiceObj;
+//}
 
-
-
+	@Autowired
+	Map<String, NotificationService> notificationServiceMap= new HashMap<>();
+	public static void main(String[] args) {
+		SpringApplication.run(Module1IntroductionApplication.class, args);
 
 
 	}
-
 	@Override
 	public void run(String... args) throws Exception {
-		System.out.println(paymentServiceObj.hashCode());
-		paymentServiceObj.pay();
-		System.out.println(paymentServiceObj2.hashCode());
-		paymentServiceObj2.pay();
+//		notificationServiceObj.send("hello");
+
+
+		for (var notificationService: notificationServiceMap.entrySet()){
+			System.out.println(notificationService.getKey());
+			notificationService.getValue().send("hello");
+		}
+
+
 	}
 }
